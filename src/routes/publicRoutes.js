@@ -43,7 +43,7 @@ server.post('/registrar', async (req, res) => {
         userDB = json
     });
 
-    const access_token = createToken({ email, senha })
+    const access_token = createToken({ email })
     return res.status(200).json({ access_token })
 })
 
@@ -55,7 +55,7 @@ server.post('/login', (req, res) => {
         res.status(status).json({ status, message })
         return
     }
-    const access_token = createToken({ email, senha })
+    const access_token = createToken({ email })
     let user = { ...userDB.usuarios.find(user => user.email === email && user.senha === senha) }
     delete user.senha
     res.status(200).json({ access_token, user })
