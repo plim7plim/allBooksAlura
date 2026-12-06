@@ -2,7 +2,12 @@
 const { verifyToken } = require('../services/authService');
 
 function authenticationMiddleware(req, res, next) {
-    if (req.headers.authorization === undefined || req.headers.authorization.split(' ')[0] !== 'Bearer') {
+    const authorization = req.headers.authorization;
+    const bearer = typeof authorization === 'string'
+        ? /^Bearer +(\S+)$/i.exec(authorization)
+        : null;
+
+    if (!bearer) {
         const status = 401;
         const message = 'Token inválido';
         res.status(status).json({ status, message });
@@ -10,7 +15,7 @@ function authenticationMiddleware(req, res, next) {
     }
 
     try {
-        const verifyTokenResult = verifyToken(req.headers.authorization.split(' ')[1]);
+        const verifyTokenResult = verifyToken(bearer[1]);
 
         if (verifyTokenResult instanceof Error) {
             const status = 401;
