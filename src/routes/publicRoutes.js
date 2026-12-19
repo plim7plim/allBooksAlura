@@ -56,7 +56,7 @@ server.post('/login', (req, res) => {
         return
     }
     const access_token = createToken({ email, senha })
-    let user = { ...userDB.usuarios.find(user => user.email === email && user.senha === senha) }
+    let user = { ...userDB.usuarios.find(user => user.email === email) }
     delete user.senha
     res.status(200).json({ access_token, user })
 })
