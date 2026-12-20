@@ -1,6 +1,8 @@
 const jsonServer = require('json-server')
 const server = jsonServer.create()
 const fs = require('fs')
+const path = require('path')
+const usuariosPath = path.join(__dirname, '../data/usuarios.json')
 
 const { emailExiste, usuarioExiste } = require('../services/userService')
 const { createToken } = require('../services/authService')
@@ -16,7 +18,7 @@ server.post('/registrar', async (req, res) => {
 
     }
 
-    fs.readFile("./src/data/usuarios.json", (err, data) => {
+    fs.readFile(usuariosPath, (err, data) => {
         if (err) {
             const status = 401
             console.log(err)
@@ -32,7 +34,7 @@ server.post('/registrar', async (req, res) => {
 
         json.usuarios.push({ id: last_item_id + 1, email, senha, nome, endereco, complemento, cep });
 
-        fs.writeFile("./src/data/usuarios.json", JSON.stringify(json), (err) => {
+        fs.writeFile(usuariosPath, JSON.stringify(json), (err) => {
             if (err) {
                 const status = 401
                 const message = err

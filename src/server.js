@@ -1,7 +1,8 @@
 const bodyParser = require('body-parser')
 const jsonServer = require('json-server')
+const path = require('path')
 const server = jsonServer.create()
-const router = jsonServer.router('./src/data/database.json')
+const router = jsonServer.router(path.join(__dirname, 'data/database.json'))
 const publicRoutes = require('./routes/publicRoutes')
 const authenticationMiddleware = require('./middleware/authenticationMiddleware')
 
