@@ -28,7 +28,10 @@ server.post('/registrar', async (req, res) => {
 
         const json = JSON.parse(data.toString());
 
-        const last_item_id = json.usuarios.length > 0 ? json.usuarios[json.usuarios.length - 1].id : 0;
+        const last_item_id = json.usuarios.reduce(
+            (maiorId, usuario) => Math.max(maiorId, usuario.id),
+            0
+        );
 
         json.usuarios.push({ id: last_item_id + 1, email, senha, nome, endereco, complemento, cep });
 
