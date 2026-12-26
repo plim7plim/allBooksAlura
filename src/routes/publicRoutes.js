@@ -39,12 +39,11 @@ server.post('/registrar', async (req, res) => {
                 return res.status(status).json({ status, message })
 
             }
+            userDB.usuarios = json.usuarios
+            const access_token = createToken({ email, senha })
+            return res.status(200).json({ access_token })
         });
-        userDB = json
     });
-
-    const access_token = createToken({ email, senha })
-    return res.status(200).json({ access_token })
 })
 
 server.post('/login', (req, res) => {
